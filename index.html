@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>PixelShrink - Image Tools</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<nav class="navbar">
+		<div class="brand">
+			<div class="brand-icon">P</div>
+			<span>PixelShrink</span>
+		</div>
+		<div class="menu-container">
+			<button class="menu-btn" id="menuBtn" aria-label="Open menu">⋮</button>
+			<div class="dropdown-menu" id="dropdownMenu" hidden>
+				<button class="menu-item" data-page="image">Image Compressor</button>
+				<button class="menu-item" data-page="pdf">PDF Compressor</button>
+				<button class="menu-item" data-page="convert">Image to PDF</button>
+			</div>
+		</div>
+	</nav>
+
+	<section class="container" id="imagePage">
+		<header>
+			<h1>PixelShrink</h1>
+			<p>Reduce image size in seconds.</p>
+		</header>
+		<main>
+			<div class="upload-box" id="uploadBox">
+				<div class="upload-icon">↑</div>
+				<h2>Upload Your Image</h2>
+				<p>Select an image from your device</p>
+				<label for="imageInput" class="upload-btn">Choose Image</label>
+				<input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp">
+				<p id="fileName">No image selected</p>
+			</div>
+			<div class="settings">
+				<label for="targetSize">Target Image Size</label>
+				<div class="size-input">
+					<input type="number" id="targetSize" placeholder="Enter size" min="1">
+					<select id="sizeUnit">
+						<option value="KB">KB</option>
+						<option value="MB">MB</option>
+					</select>
+				</div>
+				<button id="compressBtn">Compress Image</button>
+				<p id="status"></p>
+				<a id="downloadBtn" class="download-btn" hidden>Download Image</a>
+			</div>
+		</main>
+		<footer><p>Simple. Fast. Lightweight.</p></footer>
+	</section>
+
+	<section class="container tool-page" id="pdfPage" hidden>
+		<header>
+			<h1>PDF Compressor</h1>
+			<p>Reduce your PDF file size.</p>
+		</header>
+		<main>
+			<div class="upload-box">
+				<div class="upload-icon">↑</div>
+				<h2>Upload Your PDF</h2>
+				<p>Select a PDF file from your device</p>
+				<label for="pdfInput" class="upload-btn">Choose PDF</label>
+				<input type="file" id="pdfInput" accept="application/pdf">
+				<p id="pdfFileName">No PDF selected</p>
+			</div>
+		</main>
+	</section>
+
+	<section class="container tool-page" id="convertPage" hidden>
+		<header>
+			<h1>Image to PDF</h1>
+			<p>Convert your images into a PDF file.</p>
+		</header>
+		<main>
+			<div class="upload-box">
+				<div class="upload-icon">↑</div>
+				<h2>Select Your Images</h2>
+				<p>Choose images to convert into PDF</p>
+				<label for="convertInput" class="upload-btn">Choose Images</label>
+				<input type="file" id="convertInput" accept="image/jpeg,image/png,image/webp" multiple>
+				<p id="convertFileName">No images selected</p>
+			</div>
+		</main>
+	</section>
+
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+	<script type="module" src="/script.js"></script>
+</body>
+</html>
